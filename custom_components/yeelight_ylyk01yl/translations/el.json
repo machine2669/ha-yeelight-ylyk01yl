@@ -1,0 +1,97 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "description": "Επίλεξε τηλεχειριστήριο. Πάτα πρώτα ένα κουμπί για να το δει το Home Assistant.",
+        "data": {
+          "address": "Συσκευή"
+        }
+      },
+      "bluetooth_confirm": {
+        "description": "Να προστεθεί το {name};"
+      }
+    },
+    "abort": {
+      "already_configured": "Η συσκευή έχει ήδη ρυθμιστεί",
+      "no_devices_found": "Δεν βρέθηκε τηλεχειριστήριο YLYK01YL. Πάτα ένα κουμπί και δοκίμασε ξανά.",
+      "not_supported": "Η συσκευή δεν υποστηρίζεται"
+    }
+  },
+  "entity": {
+    "event": {
+      "button_on": {
+        "name": "Κουμπί On",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "press": "Πάτημα",
+              "double_press": "Διπλό πάτημα",
+              "long_press": "Παρατεταμένο πάτημα"
+            }
+          }
+        }
+      },
+      "button_off": {
+        "name": "Κουμπί Off",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "press": "Πάτημα",
+              "double_press": "Διπλό πάτημα",
+              "long_press": "Παρατεταμένο πάτημα"
+            }
+          }
+        }
+      },
+      "button_brightness": {
+        "name": "Κουμπί Φωτεινότητα",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "press": "Πάτημα",
+              "double_press": "Διπλό πάτημα",
+              "long_press": "Παρατεταμένο πάτημα"
+            }
+          }
+        }
+      },
+      "button_plus": {
+        "name": "Κουμπί Συν",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "press": "Πάτημα",
+              "double_press": "Διπλό πάτημα",
+              "long_press": "Παρατεταμένο πάτημα"
+            }
+          }
+        }
+      },
+      "button_m": {
+        "name": "Κουμπί M",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "press": "Πάτημα",
+              "double_press": "Διπλό πάτημα",
+              "long_press": "Παρατεταμένο πάτημα"
+            }
+          }
+        }
+      },
+      "button_minus": {
+        "name": "Κουμπί Πλην",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "press": "Πάτημα",
+              "double_press": "Διπλό πάτημα",
+              "long_press": "Παρατεταμένο πάτημα"
+            }
+          }
+        }
+      }
+    }
+  }
+}

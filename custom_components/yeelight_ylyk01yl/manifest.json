@@ -1,0 +1,19 @@
+{
+  "domain": "yeelight_ylyk01yl",
+  "name": "Yeelight YLYK01YL Remote",
+  "bluetooth": [
+    {
+      "connectable": false,
+      "service_data_uuid": "0000fe95-0000-1000-8000-00805f9b34fb"
+    }
+  ],
+  "codeowners": ["@machine2669"],
+  "config_flow": true,
+  "dependencies": ["bluetooth_adapters"],
+  "documentation": "https://github.com/machine2669/ha-yeelight-ylyk01yl",
+  "integration_type": "device",
+  "iot_class": "local_push",
+  "issue_tracker": "https://github.com/machine2669/ha-yeelight-ylyk01yl/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}
