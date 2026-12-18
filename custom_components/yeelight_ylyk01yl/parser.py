@@ -43,10 +43,14 @@ class ButtonPress:
 
 
 def _frame_ok(data: bytes | None) -> bool:
-    if not data or len(data) < 11:
+    # Idle frames are only 5 bytes long (no MAC, no object), so only the
+    # header is checked here.
+    if not data or len(data) < 5:
         return False
     frctrl = data[0] | (data[1] << 8)
     if frctrl & 0x08:  # encrypted -> not handled here
+        return False
+    if frctrl >> 12 >= 2:  # V2+ frames are handled by the core Xiaomi BLE
         return False
     return (data[2] | (data[3] << 8)) == PRODUCT_ID
 

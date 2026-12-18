@@ -48,6 +48,10 @@ def test_detection():
     # encrypted frame
     assert not parser.is_legacy_ylyk01yl(sd("5801530136381dce38c1a4"))
     assert not parser.is_legacy_ylyk01yl({})
+    # short idle frame (header only)
+    assert parser.is_legacy_ylyk01yl(sd("1001530136"))
+    # V3 frame -> core Xiaomi BLE
+    assert not parser.is_legacy_ylyk01yl(sd("5030530136381dce38c1a4"))
 
 
 def test_ignored_frames():
