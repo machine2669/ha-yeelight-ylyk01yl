@@ -9,6 +9,7 @@ event.
 from __future__ import annotations
 
 import logging
+import time
 
 from homeassistant.components import bluetooth
 from homeassistant.config_entries import ConfigEntry
@@ -28,12 +29,17 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     """Set up a remote from a config entry."""
     address: str = entry.data[CONF_ADDRESS].upper()
     last_counter: list[int | None] = [None]
+    # async_register_callback replays the last stored advertisement; ignore
+    # anything received before setup so an old press is not fired again.
+    setup_time = time.monotonic()
 
     @callback
     def _async_on_advertisement(
         service_info: bluetooth.BluetoothServiceInfoBleak,
         change: bluetooth.BluetoothChange,
     ) -> None:
+        if service_info.time < setup_time:
+            return
         press = decode(service_info.service_data)
         if press is None:
             return
